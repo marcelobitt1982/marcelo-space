@@ -19,7 +19,7 @@
       --panel: rgba(9, 23, 36, 0.95);
       --line: rgba(66, 242, 208, 0.25);
       --text: #e9fbff;
-      --muted: #7497aa;
+      --muted: #8cb2c7;
       --cyan: #42f2d0;
       --blue: #38bdf8;
       --amber: #ffb55e;
@@ -82,7 +82,7 @@
       gap: 8px;
       font-family: "Orbitron", sans-serif;
       font-weight: 900;
-      font-size: clamp(14px, 3.8vw, 20px);
+      font-size: clamp(13px, 3.6vw, 19px);
       letter-spacing: 1px;
       white-space: nowrap;
     }
@@ -97,14 +97,12 @@
       background: linear-gradient(90deg, #38bdf8, #42f2d0);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 6px rgba(66, 242, 208, 0.35));
     }
 
     .word-space {
       background: linear-gradient(90deg, #ff7c3b, #ffb55e);
       -webkit-background-clip: text;
       -webkit-text-fill-color: transparent;
-      filter: drop-shadow(0 0 6px rgba(255, 124, 59, 0.35));
     }
 
     .audio-toggle {
@@ -210,7 +208,7 @@
       top: 16px;
       left: 50%;
       transform: translateX(-50%);
-      background: rgba(5, 16, 26, 0.9);
+      background: rgba(5, 16, 26, 0.92);
       border: 1px solid var(--amber);
       border-radius: 10px;
       padding: 6px 16px;
@@ -242,17 +240,18 @@
       letter-spacing: 1px;
     }
 
-    /* OVERLAY INICIAL / PAUSA / GAME OVER */
+    /* OVERLAY INICIAL / PAUSA / GAMEOVER */
     .overlay {
       position: absolute;
       inset: 0;
-      background: rgba(4, 11, 18, 0.88);
-      backdrop-filter: blur(4px);
+      background: rgba(3, 9, 16, 0.92);
+      backdrop-filter: blur(5px);
       display: flex;
       justify-content: center;
       align-items: center;
-      padding: 14px;
+      padding: 12px;
       z-index: 10;
+      overflow-y: auto;
     }
 
     .hidden {
@@ -260,65 +259,82 @@
     }
 
     .overlay-card {
-      background: var(--panel);
-      border: 2px solid var(--cyan);
+      background: linear-gradient(180deg, rgba(11, 29, 46, 0.96) 0%, rgba(6, 17, 28, 0.98) 100%);
+      border: 1.5px solid rgba(56, 189, 248, 0.55);
       border-radius: 16px;
-      padding: 20px 18px;
+      padding: 16px;
       width: 100%;
-      max-width: 390px;
+      max-width: 440px;
       text-align: center;
-      box-shadow: 0 0 30px rgba(66, 242, 208, 0.22);
+      box-shadow: 0 0 35px rgba(56, 189, 248, 0.22), inset 0 0 20px rgba(66, 242, 208, 0.06);
     }
 
-    .entry-logo-box {
-      display: flex;
-      flex-direction: column;
-      align-items: center;
-      justify-content: center;
+    /* IMAGEM DE ENTRADA SPACE.JPEG */
+    .hero-image-frame {
+      position: relative;
+      width: 100%;
+      aspect-ratio: 16 / 9;
+      max-height: 190px;
+      border-radius: 12px;
+      overflow: hidden;
+      border: 1.5px solid rgba(66, 242, 208, 0.45);
+      box-shadow: 0 8px 24px rgba(0, 0, 0, 0.6), 0 0 18px rgba(56, 189, 248, 0.22);
+      background: #040c13;
       margin-bottom: 12px;
-      padding: 8px 6px;
-      border-radius: 10px;
-      background: rgba(4, 12, 20, 0.65);
-      border: 1px solid rgba(66, 242, 208, 0.18);
     }
 
-    .entry-logo-title {
+    .hero-image-frame img {
+      width: 100%;
+      height: 100%;
+      object-fit: cover;
+      display: block;
+    }
+
+    .hero-badge {
+      display: inline-block;
       font-family: "Orbitron", sans-serif;
-      font-weight: 900;
-      font-size: clamp(20px, 6vw, 28px);
-      line-height: 1.15;
-      letter-spacing: 1.5px;
-      display: flex;
-      align-items: center;
-      justify-content: center;
-      gap: 8px;
-      flex-wrap: wrap;
-    }
-
-    .entry-logo-sub {
       font-size: 10px;
-      letter-spacing: 3px;
+      letter-spacing: 2px;
       color: var(--cyan);
-      margin-top: 4px;
-      font-weight: 700;
+      background: rgba(66, 242, 208, 0.08);
+      border: 1px solid rgba(66, 242, 208, 0.3);
+      border-radius: 999px;
+      padding: 3px 10px;
+      margin-bottom: 6px;
     }
 
     .overlay-card h2 {
       font-family: "Orbitron", sans-serif;
-      font-size: clamp(16px, 4.5vw, 21px);
-      margin: 6px 0 8px;
+      font-size: clamp(16px, 4.4vw, 22px);
+      margin: 2px 0 6px;
       color: var(--amber);
+      letter-spacing: 1px;
     }
 
     .overlay-card p {
-      margin: 0 0 16px;
+      margin: 0 0 12px;
       color: var(--muted);
-      font-size: 14px;
+      font-size: 13.5px;
       line-height: 1.35;
     }
 
+    .tips-box {
+      background: rgba(4, 12, 20, 0.72);
+      border: 1px solid rgba(140, 178, 199, 0.2);
+      border-radius: 10px;
+      padding: 8px 10px;
+      margin-bottom: 14px;
+      font-size: 12px;
+      color: var(--text);
+      line-height: 1.4;
+    }
+
+    .tips-box strong {
+      color: var(--cyan);
+    }
+
     .score-box {
-      background: rgba(4, 11, 18, 0.75);
+      background: rgba(4, 11, 18, 0.8);
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 8px 14px;
@@ -352,7 +368,7 @@
       border-radius: 10px;
       padding: 13px;
       cursor: pointer;
-      box-shadow: 0 4px 14px rgba(66, 242, 208, 0.35);
+      box-shadow: 0 4px 16px rgba(66, 242, 208, 0.35);
     }
 
     .btn-primary:active {
@@ -458,6 +474,15 @@
         flex: 1.4;
       }
 
+      .hero-image-frame {
+        max-height: 150px;
+        margin-bottom: 10px;
+      }
+
+      .overlay-card {
+        padding: 14px 12px;
+      }
+
       .controls-bar {
         flex-direction: column;
         align-items: stretch;
@@ -540,27 +565,25 @@
       <!-- OVERLAY DE ENTRADA / PAUSA / GAMEOVER -->
       <div class="overlay" id="overlay">
         <div class="overlay-card">
-          <div class="entry-logo-box">
-            <div class="entry-logo-title">
-              <svg width="26" height="26" viewBox="0 0 24 24" fill="none">
-                <path d="M12 2L21 20L15 17L12 22L9 17L3 20L12 2Z" fill="#42f2d0"/>
-                <polygon points="12,1 15,8 9,8" fill="#ff7c3b"/>
-              </svg>
-              <span class="word-marcelo">MARCELO</span>
-              <span class="word-space">SPACE</span>
-            </div>
-            <span class="entry-logo-sub" id="overlayKicker">100 FASES · BOSS A CADA 10.000 PTS</span>
+          <div class="hero-image-frame" id="heroImageBox">
+            <img src="space.jpeg" alt="Marcelo Space" />
           </div>
 
+          <span class="hero-badge" id="overlayKicker">★ 100 FASES · ARCADE MISSION ★</span>
           <h2 id="overlayTitle">PRONTO PARA DECOLAR?</h2>
-          <p id="overlayText">A cada 3.000 pontos os inimigos mudam! A cada 10.000 pontos enfrente um Chefão Gigante.</p>
+          <p id="overlayText">A cada 3.000 pontos os inimigos mudam! Enfrente Chefões Gigantes a cada 10.000 pontos em 100 fases intensas.</p>
+
+          <div class="tips-box" id="controlsTipBox">
+            <strong>PC:</strong> Setas / A-D (Mover) · Espaço (Atirar) · Shift (Turbo)<br />
+            <strong>Celular:</strong> Toque e deslize na tela ou use os botões abaixo
+          </div>
 
           <div class="score-box hidden" id="finalScoreBox">
             <span id="finalStageText">FASE ALCANÇADA: 01</span>
             <strong id="finalScore">0000</strong>
           </div>
 
-          <button class="btn-primary" id="restartButton">DECOLAR AGORA</button>
+          <button class="btn-primary" id="restartButton">▶ DECOLAR AGORA</button>
         </div>
       </div>
     </section>
@@ -610,6 +633,8 @@
         bannerSub: document.getElementById("bannerSub"),
         bannerTitle: document.getElementById("bannerTitle"),
         overlay: document.getElementById("overlay"),
+        heroImageBox: document.getElementById("heroImageBox"),
+        controlsTipBox: document.getElementById("controlsTipBox"),
         overlayKicker: document.getElementById("overlayKicker"),
         overlayTitle: document.getElementById("overlayTitle"),
         overlayText: document.getElementById("overlayText"),
@@ -652,8 +677,8 @@
       let score = 0;
       let lives = 3;
       let currentStage = 1;
-      let lastWaveTier = 0;       // Muda a cada 3.000 pontos
-      let nextBossScore = 10000;  // Chefão a cada 10.000 pontos
+      let lastWaveTier = 0;
+      let nextBossScore = 10000;
       let boss = null;
       let bannerTimer = 0;
 
@@ -810,6 +835,13 @@
         return STAGE_THEMES[(currentStage - 1) % STAGE_THEMES.length];
       }
 
+      function getBossHpForLevel(bossLevel) {
+        if (bossLevel === 1) return 30;
+        if (bossLevel === 2) return 50;
+        if (bossLevel === 3) return 70;
+        return 100;
+      }
+
       function triggerStageBanner(sub, title) {
         ui.bannerSub.textContent = sub;
         ui.bannerTitle.textContent = title;
@@ -869,7 +901,7 @@
 
       function spawnBoss(bossLevel) {
         playAlarmSound();
-        const maxHp = 45 + bossLevel * 25;
+        const maxHp = getBossHpForLevel(bossLevel);
         boss = {
           level: bossLevel,
           name: `NAVE-MÃE TITÃ MK-${bossLevel}`,
@@ -881,14 +913,12 @@
           vx: 115 + Math.min(120, bossLevel * 12),
           hp: maxHp,
           maxHp: maxHp,
-          fireCooldown: 1.2,
-          patternTimer: 0
+          fireCooldown: 1.2
         };
         triggerStageBanner(`ALERTA DE CHEFÃO · ${nextBossScore} PTS`, boss.name);
       }
 
       function checkStageProgression() {
-        // Verifica mudança de onda a cada 3.000 pontos
         const waveTier = Math.floor(score / 3000);
         if (waveTier > lastWaveTier) {
           lastWaveTier = waveTier;
@@ -904,12 +934,12 @@
               "100 FASES CONCLUÍDAS!",
               "Incrível, Marcelo! Você dominou todas as 100 fases do universo!",
               "JOGAR NOVAMENTE",
-              true
+              true,
+              false
             );
           }
         }
 
-        // Verifica aparição do Chefão a cada 10.000 pontos
         if (!boss && score >= nextBossScore) {
           const bossNumber = Math.floor(nextBossScore / 10000);
           spawnBoss(bossNumber);
@@ -944,11 +974,13 @@
         updateHUD();
       }
 
-      function showOverlay(kicker, title, text, btnText, showScore) {
+      function showOverlay(kicker, title, text, btnText, showScore, showHero = false) {
         ui.overlayKicker.textContent = kicker;
         ui.overlayTitle.textContent = title;
         ui.overlayText.textContent = text;
         ui.restartButton.textContent = btnText;
+        ui.heroImageBox.classList.toggle("hidden", !showHero);
+        ui.controlsTipBox.classList.toggle("hidden", !showHero);
         ui.finalStageText.textContent = `FASE ALCANÇADA: ${String(currentStage).padStart(2, "0")}/100`;
         ui.finalScore.textContent = String(score).padStart(4, "0");
         ui.finalScoreBox.classList.toggle("hidden", !showScore);
@@ -958,7 +990,7 @@
       function togglePause() {
         if (state === "PLAYING") {
           state = "PAUSED";
-          showOverlay("PAUSA", "JOGO PAUSADO", "Toque em CONTINUAR para voltar à missão.", "CONTINUAR", false);
+          showOverlay("PAUSA", "JOGO PAUSADO", "Toque em CONTINUAR para voltar à missão.", "CONTINUAR", false, false);
         } else if (state === "PAUSED") {
           state = "PLAYING";
           ui.overlay.classList.add("hidden");
@@ -986,7 +1018,6 @@
 
       function fireLaser() {
         if (fireTimer > 0 || state !== "PLAYING") return;
-        // A partir da fase 5, dispara tiro duplo turbinado!
         if (currentStage >= 5) {
           lasers.push({ x: player.x - 10, y: player.y - 24, speed: 680 });
           lasers.push({ x: player.x + 10, y: player.y - 24, speed: 680 });
@@ -1009,7 +1040,7 @@
         if (lives <= 0) {
           state = "GAMEOVER";
           playExplosionSound(true);
-          showOverlay("FIM DE MISSÃO", "NAVE DESTRUÍDA", "Seu escudo falhou! Tente novamente.", "JOGAR NOVAMENTE", true);
+          showOverlay("FIM DE MISSÃO", "NAVE DESTRUÍDA", "Seu escudo falhou! Tente novamente.", "JOGAR NOVAMENTE", true, false);
         }
       }
 
@@ -1061,7 +1092,6 @@
 
         if (keys.fire) fireLaser();
 
-        // Estrelas
         for (const s of stars) {
           s.y += s.speed * (isBoosting ? 1.8 : 1) * dt;
           if (s.y > WORLD.height) {
@@ -1070,13 +1100,11 @@
           }
         }
 
-        // Lasers do Jogador
         for (let i = lasers.length - 1; i >= 0; i--) {
           lasers[i].y -= lasers[i].speed * dt;
           if (lasers[i].y < -20) lasers.splice(i, 1);
         }
 
-        // Lasers dos Inimigos / Chefão
         for (let i = enemyLasers.length - 1; i >= 0; i--) {
           const el = enemyLasers[i];
           el.x += el.vx * dt;
@@ -1091,7 +1119,6 @@
           }
         }
 
-        // ATUALIZAÇÃO DO CHEFÃO GIGANTE (A CADA 10.000 PONTOS)
         if (boss) {
           if (boss.y < boss.targetY) {
             boss.y += 90 * dt;
@@ -1106,7 +1133,6 @@
             }
           }
 
-          // Ataque do Chefão
           boss.fireCooldown -= dt;
           if (boss.fireCooldown <= 0 && boss.y >= boss.targetY - 5) {
             playLaserSound(true);
@@ -1123,7 +1149,6 @@
             boss.fireCooldown = Math.max(0.65, 1.45 - boss.level * 0.08);
           }
 
-          // Colisão dos lasers do jogador no Chefão
           for (let i = lasers.length - 1; i >= 0; i--) {
             const l = lasers[i];
             if (Math.abs(l.x - boss.x) < boss.w * 0.48 && Math.abs(l.y - boss.y) < boss.h * 0.48) {
@@ -1133,12 +1158,11 @@
               addExplosion(l.x, l.y, "#42f2d0", false, 6);
 
               if (boss.hp <= 0) {
-                // Chefão destruído!
                 addExplosion(boss.x, boss.y, "#ffb55e", true, 42);
                 addExplosion(boss.x - 45, boss.y + 15, "#ff5545", false, 24);
                 addExplosion(boss.x + 45, boss.y - 10, "#42f2d0", false, 24);
                 score += 1500;
-                lives = Math.min(5, lives + 1); // Bônus de +1 vida
+                lives = Math.min(5, lives + 1);
                 nextBossScore += 10000;
                 triggerStageBanner("CHEFÃO DESTRUÍDO! +1 VIDA", `PRÓXIMO BOSS: ${nextBossScore} PTS`);
                 boss = null;
@@ -1148,7 +1172,6 @@
           }
         }
 
-        // Obstáculos (mudam a cada 3.000 pontos)
         for (const a of obstacles) {
           a.y += a.speed * dt;
           a.rot += a.rotSpeed * dt;
@@ -1177,7 +1200,6 @@
           }
         }
 
-        // Naves Inimigas (mudam a cada 3.000 pontos)
         for (const e of enemies) {
           e.y += e.speed * dt;
           if (e.type === "drone" || e.type === "viper") {
@@ -1187,7 +1209,6 @@
           }
           e.x = Math.max(32, Math.min(WORLD.width - 32, e.x));
 
-          // Inimigos das fases mais avançadas também atiram
           if (currentStage >= 3 && e.y > 40 && e.y < WORLD.height * 0.55) {
             e.shootCooldown -= dt;
             if (e.shootCooldown <= 0) {
@@ -1223,7 +1244,6 @@
           }
         }
 
-        // Partículas e textos BOOM!
         for (let i = particles.length - 1; i >= 0; i--) {
           const p = particles[i];
           p.x += p.vx * dt;
@@ -1242,14 +1262,12 @@
         updateHUD();
       }
 
-      // DESENHO DOS OBSTÁCULOS VARIADOS POR FASE
       function drawObstacle(a) {
         ctx.save();
         ctx.translate(a.x, a.y);
         ctx.rotate(a.rot);
 
         if (a.type === "crystal") {
-          // Cristal de Plasma Roxo/Ciano
           ctx.fillStyle = "#312e81";
           ctx.strokeStyle = "#38bdf8";
           ctx.lineWidth = 2;
@@ -1262,7 +1280,6 @@
           ctx.fill();
           ctx.stroke();
         } else if (a.type === "mine") {
-          // Mina Espacial com Espinhos
           ctx.fillStyle = "#450a0a";
           ctx.strokeStyle = "#ff5545";
           ctx.lineWidth = 2;
@@ -1283,7 +1300,6 @@
           ctx.arc(0, 0, a.r * 0.28, 0, Math.PI * 2);
           ctx.fill();
         } else if (a.type === "orb") {
-          // Esfera de Energia Verde/Lima
           const grad = ctx.createRadialGradient(0, 0, 2, 0, 0, a.r);
           grad.addColorStop(0, "#ecfccb");
           grad.addColorStop(0.5, "#65a30d");
@@ -1293,7 +1309,6 @@
           ctx.arc(0, 0, a.r, 0, Math.PI * 2);
           ctx.fill();
         } else if (a.type === "comet") {
-          // Cometa Flamejante
           ctx.fillStyle = "#ea580c";
           ctx.strokeStyle = "#fde047";
           ctx.lineWidth = 2;
@@ -1302,7 +1317,6 @@
           ctx.fill();
           ctx.stroke();
         } else {
-          // Asteroide Clássico
           ctx.fillStyle = "#203544";
           ctx.strokeStyle = "#5a7a91";
           ctx.lineWidth = 2;
@@ -1322,13 +1336,11 @@
         ctx.restore();
       }
 
-      // DESENHO DAS NAVES INIMIGAS VARIADAS POR FASE
       function drawEnemy(e) {
         ctx.save();
         ctx.translate(e.x, e.y);
 
         if (e.type === "drone") {
-          // Disco / Drone Azul
           ctx.fillStyle = "#2563eb";
           ctx.strokeStyle = "#42f2d0";
           ctx.lineWidth = 2;
@@ -1341,7 +1353,6 @@
           ctx.arc(0, -3, 7, 0, Math.PI * 2);
           ctx.fill();
         } else if (e.type === "cruiser") {
-          // Cruzador Pesado Dourado/Vermelho
           ctx.fillStyle = "#991b1b";
           ctx.strokeStyle = "#fbbf24";
           ctx.lineWidth = 2;
@@ -1355,7 +1366,6 @@
           ctx.fill();
           ctx.stroke();
         } else if (e.type === "phantom") {
-          // Nave Fantasma Roxa
           ctx.fillStyle = "#6d28d9";
           ctx.strokeStyle = "#c4b5fd";
           ctx.lineWidth = 1.5;
@@ -1368,7 +1378,6 @@
           ctx.fill();
           ctx.stroke();
         } else if (e.type === "viper") {
-          // Nave Víbora Dupla
           ctx.fillStyle = "#be123c";
           ctx.strokeStyle = "#fda4af";
           ctx.lineWidth = 1.5;
@@ -1383,7 +1392,6 @@
           ctx.fill();
           ctx.stroke();
         } else {
-          // Caça Interceptador Padrão
           ctx.fillStyle = "#ff5545";
           ctx.strokeStyle = "#ffb55e";
           ctx.lineWidth = 1.5;
@@ -1401,18 +1409,15 @@
         ctx.restore();
       }
 
-      // DESENHO DO CHEFÃO GIGANTE (A CADA 10.000 PONTOS)
       function drawBoss() {
         if (!boss) return;
         ctx.save();
         ctx.translate(boss.x, boss.y);
 
-        // Propulsores superiores do Chefão
         ctx.fillStyle = "#38bdf8";
         ctx.fillRect(-55, -46, 18, 12);
         ctx.fillRect(37, -46, 18, 12);
 
-        // Casco gigante da Nave-Mãe
         const grad = ctx.createLinearGradient(0, -40, 0, 45);
         grad.addColorStop(0, "#1e293b");
         grad.addColorStop(0.5, "#7f1d1d");
@@ -1436,18 +1441,15 @@
         ctx.fill();
         ctx.stroke();
 
-        // Núcleo Central Brilhante
         ctx.fillStyle = "#42f2d0";
         ctx.beginPath();
         ctx.arc(0, 4, 16, 0, Math.PI * 2);
         ctx.fill();
 
-        // Canhões laterais
         ctx.fillStyle = "#ffb55e";
         ctx.fillRect(-52, 20, 8, 16);
         ctx.fillRect(44, 20, 8, 16);
 
-        // Barra de vida flutuante acima do Chefão
         const barW = 140;
         const hpRatio = Math.max(0, boss.hp / boss.maxHp);
         ctx.fillStyle = "rgba(0, 0, 0, 0.7)";
@@ -1470,7 +1472,6 @@
 
         if (shake > 0) ctx.translate(rand(-shake, shake), rand(-shake, shake));
 
-        // Fundo dinâmico conforme o setor
         ctx.fillStyle = theme.sky;
         ctx.fillRect(0, 0, WORLD.width, WORLD.height);
 
@@ -1480,7 +1481,6 @@
         ctx.fillStyle = neb;
         ctx.fillRect(0, 0, WORLD.width, WORLD.height);
 
-        // Planeta de fundo mudando de cor por fase
         ctx.save();
         ctx.translate(WORLD.width * 0.62, WORLD.height * 0.38);
         const planetGrad = ctx.createLinearGradient(-90, -90, 90, 90);
@@ -1498,7 +1498,6 @@
         ctx.stroke();
         ctx.restore();
 
-        // Estrelas
         for (const s of stars) {
           ctx.fillStyle = s.tint === "aqua"
             ? `rgba(66, 242, 208, ${s.alpha})`
@@ -1508,11 +1507,9 @@
           ctx.fill();
         }
 
-        // Lasers do jogador
         ctx.fillStyle = "#ffb55e";
         for (const l of lasers) ctx.fillRect(l.x - 2.5, l.y - 12, 5, 22);
 
-        // Lasers dos inimigos / Chefão
         for (const el of enemyLasers) {
           ctx.fillStyle = el.color || "#ff5545";
           ctx.beginPath();
@@ -1520,12 +1517,10 @@
           ctx.fill();
         }
 
-        // Obstáculos, Inimigos e Chefão
         obstacles.forEach(drawObstacle);
         enemies.forEach(drawEnemy);
         drawBoss();
 
-        // Jogador (Nave)
         if (!(invincible > 0 && Math.floor(invincible * 14) % 2 === 0)) {
           ctx.save();
           ctx.translate(player.x, player.y);
@@ -1555,7 +1550,6 @@
           ctx.restore();
         }
 
-        // Partículas de Explosão
         for (const p of particles) {
           ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
           ctx.fillStyle = p.color;
@@ -1565,7 +1559,6 @@
         }
         ctx.globalAlpha = 1;
 
-        // Texto BOOM!
         ctx.font = "900 16px Orbitron, sans-serif";
         ctx.textAlign = "center";
         for (const b of boomTexts) {
@@ -1591,7 +1584,6 @@
         requestAnimationFrame(loop);
       }
 
-      // TECLADO
       window.addEventListener("keydown", (e) => {
         if (e.code === "ArrowLeft" || e.code === "KeyA") keys.left = true;
         if (e.code === "ArrowRight" || e.code === "KeyD") keys.right = true;
@@ -1611,7 +1603,6 @@
         if (e.code === "ShiftLeft" || e.code === "ShiftRight") keys.boost = false;
       });
 
-      // TOQUE DIRETO NA TELA DO JOGO (CELULAR)
       let touchDragging = false;
       stageWrap.addEventListener("touchstart", (e) => {
         if (state !== "PLAYING") return;
@@ -1634,7 +1625,6 @@
         keys.fire = false;
       });
 
-      // BOTÕES NA TELA
       function bindHoldButton(btn, keyName) {
         const start = (e) => { e.preventDefault(); keys[keyName] = true; };
         const end = () => { keys[keyName] = false; };
@@ -1662,3 +1652,4 @@
   </script>
 </body>
 </html>
+```[cite: 2, 5, 6]
