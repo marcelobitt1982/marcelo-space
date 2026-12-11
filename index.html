@@ -4,7 +4,7 @@
   <meta charset="UTF-8" />
   <meta name="viewport" content="width=device-width, initial-scale=1.0, maximum-scale=1.0, user-scalable=no" />
   <meta name="theme-color" content="#050d14" />
-  <title>MARCELO SPACE — 100 Fases Arcade</title>
+  <title>MARCELO SPACE — 1.000 Fases Arcade</title>
   <link rel="preconnect" href="https://fonts.googleapis.com" />
   <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin />
   <link href="https://fonts.googleapis.com/css2?family=Orbitron:wght@700;900&family=Rajdhani:wght@600;700&display=swap" rel="stylesheet" />
@@ -135,11 +135,11 @@
       border: 1px solid var(--line);
       border-radius: 8px;
       padding: 4px 9px;
-      min-width: 62px;
+      min-width: 66px;
     }
 
     .hud-wide {
-      min-width: 115px;
+      min-width: 118px;
     }
 
     .hud-label {
@@ -152,7 +152,7 @@
 
     .hud-card strong {
       font-family: "Orbitron", sans-serif;
-      font-size: 13px;
+      font-size: 12.5px;
       color: var(--text);
     }
 
@@ -202,7 +202,23 @@
       display: block;
     }
 
-    /* BANNER DE FASE / CHEFÃO */
+    .weapon-tag {
+      position: absolute;
+      bottom: 12px;
+      left: 12px;
+      background: rgba(5, 16, 26, 0.88);
+      border: 1px solid rgba(66, 242, 208, 0.45);
+      border-radius: 8px;
+      padding: 4px 10px;
+      font-family: "Orbitron", sans-serif;
+      font-size: 10px;
+      letter-spacing: 1px;
+      color: var(--cyan);
+      pointer-events: none;
+      z-index: 4;
+    }
+
+    /* BANNER DE FASE / CHEFÃO / ARMA */
     .stage-banner {
       position: absolute;
       top: 16px;
@@ -531,7 +547,7 @@
       <div class="hud">
         <div class="hud-card">
           <span class="hud-label">FASE</span>
-          <strong id="stageValue">01/100</strong>
+          <strong id="stageValue">0001/1000</strong>
         </div>
         <div class="hud-card">
           <span class="hud-label">SCORE</span>
@@ -539,7 +555,7 @@
         </div>
         <div class="hud-card">
           <span class="hud-label">VIDAS</span>
-          <strong id="livesValue">3</strong>
+          <strong id="livesValue">10</strong>
         </div>
         <div class="hud-card hud-wide">
           <div class="hud-row">
@@ -557,8 +573,10 @@
     <section class="stage-wrap" id="stageWrap">
       <canvas id="gameCanvas"></canvas>
 
+      <div class="weapon-tag" id="weaponTag">ARMA 01/10: CANHÃO DUPLO</div>
+
       <div class="stage-banner" id="stageBanner">
-        <span id="bannerSub">SETOR 01</span>
+        <span id="bannerSub">SETOR 0001</span>
         <strong id="bannerTitle">CAMPO DE ASTEROIDES</strong>
       </div>
 
@@ -569,9 +587,9 @@
             <img src="space.jpeg" alt="Marcelo Space" />
           </div>
 
-          <span class="hero-badge" id="overlayKicker">★ 100 FASES · ARCADE MISSION ★</span>
+          <span class="hero-badge" id="overlayKicker">★ 1.000 FASES · 10 VIDAS · FUNDOS DINÂMICOS ★</span>
           <h2 id="overlayTitle">PRONTO PARA DECOLAR?</h2>
-          <p id="overlayText">A cada 3.000 pontos os inimigos mudam! Enfrente Chefões Gigantes a cada 10.000 pontos em 100 fases intensas.</p>
+          <p id="overlayText">Comece com 10 vidas! A cada fase o fundo e o planeta mudam, sua arma gira e os Chefões aparecem a cada 5 fases.</p>
 
           <div class="tips-box" id="controlsTipBox">
             <strong>PC:</strong> Setas / A-D (Mover) · Espaço (Atirar) · Shift (Turbo)<br />
@@ -579,7 +597,7 @@
           </div>
 
           <div class="score-box hidden" id="finalScoreBox">
-            <span id="finalStageText">FASE ALCANÇADA: 01</span>
+            <span id="finalStageText">FASE ALCANÇADA: 0001</span>
             <strong id="finalScore">0000</strong>
           </div>
 
@@ -620,6 +638,10 @@
       const stageWrap = document.getElementById("stageWrap");
       const ctx = canvas.getContext("2d");
 
+      const INITIAL_LIVES = 10;
+      const MAX_LIVES = 15;
+      const MAX_STAGES = 1000;
+
       const ui = {
         stage: document.getElementById("stageValue"),
         score: document.getElementById("scoreValue"),
@@ -629,6 +651,7 @@
         progressCount: document.getElementById("progressCount"),
         boostFill: document.getElementById("boostFill"),
         boostPercent: document.getElementById("boostPercent"),
+        weaponTag: document.getElementById("weaponTag"),
         stageBanner: document.getElementById("stageBanner"),
         bannerSub: document.getElementById("bannerSub"),
         bannerTitle: document.getElementById("bannerTitle"),
@@ -663,27 +686,251 @@
         player.x = Math.max(36, Math.min(WORLD.width - 36, player.x));
       }
 
-      // CONFIGURAÇÃO DAS 100 FASES
-      const MAX_STAGES = 100;
-      const STAGE_THEMES = [
-        { name: "CAMPO DE ASTEROIDES", obsType: "asteroid", enemyType: "interceptor", sky: "#040c13", planet: "#1c678f", accent: "#42f2d0" },
-        { name: "TEMPESTADE DE CRISTAIS", obsType: "crystal", enemyType: "drone", sky: "#07081a", planet: "#4c358f", accent: "#38bdf8" },
-        { name: "CINTURÃO DE MINAS", obsType: "mine", enemyType: "cruiser", sky: "#12070c", planet: "#8f293b", accent: "#ffb55e" },
-        { name: "NEBULOSA DE PLASMA", obsType: "orb", enemyType: "phantom", sky: "#051412", planet: "#167a63", accent: "#a3e635" },
-        { name: "SETOR SOLAR EXTREMO", obsType: "comet", enemyType: "viper", sky: "#140c05", planet: "#9e4d17", accent: "#fb7185" }
+      // 10 ARMAS QUE SE ALTERNAM CONFORME AS FASES AVANÇAM
+      const WEAPONS = [
+        { id: 1, name: "CANHÃO DUPLO", mode: "double", cooldown: 0.18, color: "#42f2d0" },
+        { id: 2, name: "TRIPLO ANGULADO", mode: "triple", cooldown: 0.18, color: "#38bdf8" },
+        { id: 3, name: "FEIXE LASER CURTO", mode: "short_laser", cooldown: 0.08, beamLen: 220, beamWidth: 11, beamDps: 14, color: "#38bdf8" },
+        { id: 4, name: "CÍRCULO DE PROTEÇÃO + TIRO", mode: "shield_orb", cooldown: 0.20, color: "#42f2d0" },
+        { id: 5, name: "QUÁDRUPLO TÁTICO", mode: "quad", cooldown: 0.17, color: "#a3e635" },
+        { id: 6, name: "LEQUE 5 TIROS (3 FRENTE + 2 LADOS)", mode: "fan5", cooldown: 0.18, color: "#ffb55e" },
+        { id: 7, name: "PLASMA ONDULADO DUPLO", mode: "wave2", cooldown: 0.17, color: "#c084fc" },
+        { id: 8, name: "ESCUDO DUPLO + TRIPLO", mode: "shield_triple", cooldown: 0.19, color: "#38bdf8" },
+        { id: 9, name: "RAJADA METRALHADORA", mode: "rapid", cooldown: 0.095, color: "#fb7185" },
+        { id: 10, name: "DISPERSÃO ESTELAR 5X", mode: "star5", cooldown: 0.18, color: "#ffb55e" }
+      ];
+
+      // 16 FUNDOS E PLANETAS DIFERENTES PARA ROTACIONAR A CADA FASE
+      const STAGE_BACKDROPS = [
+        {
+          name: "MUNDO AQUA E ANÉIS",
+          obsType: "asteroid",
+          enemyType: "falcon",
+          skyTop: "#040c13",
+          skyBottom: "#092133",
+          nebula: "rgba(34, 211, 238, 0.24)",
+          planetStyle: "ringed",
+          planetLight: "#38bdf8",
+          planetDark: "#0b2942",
+          ringColor: "rgba(66, 242, 208, 0.36)",
+          accent: "#42f2d0"
+        },
+        {
+          name: "NEBULOSA VIOLETA",
+          obsType: "crystal",
+          enemyType: "saucer",
+          skyTop: "#070517",
+          skyBottom: "#1b1042",
+          nebula: "rgba(168, 85, 247, 0.25)",
+          planetStyle: "banded",
+          planetLight: "#a855f7",
+          planetDark: "#2e1065",
+          ringColor: "rgba(192, 132, 252, 0.34)",
+          accent: "#c084fc"
+        },
+        {
+          name: "PLANETA RUBI VULCÂNICO",
+          obsType: "mine",
+          enemyType: "valkyrie",
+          skyTop: "#130508",
+          skyBottom: "#360d16",
+          nebula: "rgba(244, 63, 94, 0.24)",
+          planetStyle: "cratered",
+          planetLight: "#fb7185",
+          planetDark: "#4c0519",
+          ringColor: "rgba(251, 113, 133, 0.3)",
+          accent: "#fb7185"
+        },
+        {
+          name: "SELVAS DE ESMERALDA",
+          obsType: "orb",
+          enemyType: "mantis",
+          skyTop: "#04120e",
+          skyBottom: "#083024",
+          nebula: "rgba(16, 185, 129, 0.24)",
+          planetStyle: "moon",
+          planetLight: "#34d399",
+          planetDark: "#064e3b",
+          ringColor: "rgba(52, 211, 153, 0.32)",
+          accent: "#34d399"
+        },
+        {
+          name: "COROA SOLAR DOURADA",
+          obsType: "comet",
+          enemyType: "phoenix",
+          skyTop: "#140a03",
+          skyBottom: "#381c06",
+          nebula: "rgba(245, 158, 11, 0.25)",
+          planetStyle: "sun",
+          planetLight: "#fde047",
+          planetDark: "#b45309",
+          ringColor: "rgba(253, 224, 71, 0.35)",
+          accent: "#ffb55e"
+        },
+        {
+          name: "ORBE CRIOGÊNICO AZUL-GELO",
+          obsType: "crystal",
+          enemyType: "nova",
+          skyTop: "#031018",
+          skyBottom: "#072c40",
+          nebula: "rgba(125, 211, 252, 0.24)",
+          planetStyle: "doubleRing",
+          planetLight: "#bae6fd",
+          planetDark: "#0369a1",
+          ringColor: "rgba(186, 230, 253, 0.42)",
+          accent: "#7dd3fc"
+        },
+        {
+          name: "LUA MAGENTA CÓSMICA",
+          obsType: "mine",
+          enemyType: "wasp",
+          skyTop: "#140412",
+          skyBottom: "#380932",
+          nebula: "rgba(232, 121, 249, 0.24)",
+          planetStyle: "cratered",
+          planetLight: "#e879f9",
+          planetDark: "#4a044e",
+          ringColor: "rgba(232, 121, 249, 0.34)",
+          accent: "#e879f9"
+        },
+        {
+          name: "FRONTEIRA IMPERIAL ESCARLATE",
+          obsType: "asteroid",
+          enemyType: "dread",
+          skyTop: "#120606",
+          skyBottom: "#330e0e",
+          nebula: "rgba(239, 68, 68, 0.22)",
+          planetStyle: "banded",
+          planetLight: "#f87171",
+          planetDark: "#450a0a",
+          ringColor: "rgba(248, 113, 113, 0.32)",
+          accent: "#f87171"
+        },
+        {
+          name: "SATURNO LIMA E CIANO",
+          obsType: "orb",
+          enemyType: "saucer",
+          skyTop: "#051114",
+          skyBottom: "#0c2b33",
+          nebula: "rgba(163, 230, 53, 0.2)",
+          planetStyle: "ringed",
+          planetLight: "#a3e635",
+          planetDark: "#1a2e05",
+          ringColor: "rgba(56, 189, 248, 0.38)",
+          accent: "#a3e635"
+        },
+        {
+          name: "ESTRELA GIGANTE ÂMBAR",
+          obsType: "comet",
+          enemyType: "phoenix",
+          skyTop: "#140804",
+          skyBottom: "#3b1709",
+          nebula: "rgba(251, 146, 60, 0.26)",
+          planetStyle: "sun",
+          planetLight: "#fdba74",
+          planetDark: "#9a3412",
+          ringColor: "rgba(254, 215, 170, 0.32)",
+          accent: "#fb923c"
+        },
+        {
+          name: "ABISMO ÍNDIGO E TURQUESA",
+          obsType: "crystal",
+          enemyType: "falcon",
+          skyTop: "#050a1c",
+          skyBottom: "#0c1d4a",
+          nebula: "rgba(45, 212, 191, 0.22)",
+          planetStyle: "moon",
+          planetLight: "#2dd4bf",
+          planetDark: "#134e4a",
+          ringColor: "rgba(129, 140, 248, 0.35)",
+          accent: "#2dd4bf"
+        },
+        {
+          name: "SETOR COBRE E OURO",
+          obsType: "asteroid",
+          enemyType: "valkyrie",
+          skyTop: "#120c06",
+          skyBottom: "#332210",
+          nebula: "rgba(217, 119, 6, 0.23)",
+          planetStyle: "doubleRing",
+          planetLight: "#fbbf24",
+          planetDark: "#451a03",
+          ringColor: "rgba(251, 191, 36, 0.36)",
+          accent: "#fbbf24"
+        },
+        {
+          name: "DOMÍNIO PÚRPURA PROFUNDO",
+          obsType: "mine",
+          enemyType: "nova",
+          skyTop: "#090414",
+          skyBottom: "#1e0c3b",
+          nebula: "rgba(139, 92, 246, 0.25)",
+          planetStyle: "banded",
+          planetLight: "#8b5cf6",
+          planetDark: "#2e1065",
+          ringColor: "rgba(167, 139, 250, 0.34)",
+          accent: "#a78bfa"
+        },
+        {
+          name: "ORBE CORAL E CELESTE",
+          obsType: "orb",
+          enemyType: "mantis",
+          skyTop: "#06111c",
+          skyBottom: "#0e2945",
+          nebula: "rgba(251, 113, 133, 0.2)",
+          planetStyle: "ringed",
+          planetLight: "#38bdf8",
+          planetDark: "#0c4a6e",
+          ringColor: "rgba(251, 113, 133, 0.36)",
+          accent: "#ff7c3b"
+        },
+        {
+          name: "SISTEMA JADE E BRONZE",
+          obsType: "comet",
+          enemyType: "wasp",
+          skyTop: "#07120e",
+          skyBottom: "#153027",
+          nebula: "rgba(74, 222, 128, 0.22)",
+          planetStyle: "cratered",
+          planetLight: "#4ade80",
+          planetDark: "#14532d",
+          ringColor: "rgba(251, 181, 94, 0.34)",
+          accent: "#4ade80"
+        },
+        {
+          name: "NÚCLEO GALÁCTICO ÔMEGA",
+          obsType: "asteroid",
+          enemyType: "dread",
+          skyTop: "#090612",
+          skyBottom: "#1d1236",
+          nebula: "rgba(66, 242, 208, 0.22)",
+          planetStyle: "sun",
+          planetLight: "#42f2d0",
+          planetDark: "#1e1b4b",
+          ringColor: "rgba(255, 181, 94, 0.42)",
+          accent: "#42f2d0"
+        }
       ];
 
       let state = "START";
       let score = 0;
-      let lives = 3;
+      let lives = INITIAL_LIVES;
       let currentStage = 1;
-      let lastWaveTier = 0;
-      let nextBossScore = 10000;
+      let stageStartScore = 0;
+      let stageScoreGoal = 3500;
+      let bossSpawnedInStage = false;
       let boss = null;
       let bannerTimer = 0;
+      let shieldAngle = 0;
+      let wavePhase = 0;
 
       let boostEnergy = 100;
       let fireTimer = 0;
+      let laserSoundTimer = 0;
+      let beamActive = false;
+      let currentBeamLen = 0;
+      let currentBeamWidth = 0;
+      let currentBeamColor = "#38bdf8";
       let invincible = 0;
       let damageFlash = 0;
       let shake = 0;
@@ -723,7 +970,7 @@
         if (audioEnabled) initAudio();
       });
 
-      function playLaserSound(isEnemy = false) {
+      function playLaserSound(isEnemy = false, isBeam = false) {
         if (!audioEnabled) return;
         initAudio();
         const now = audioCtx.currentTime;
@@ -732,15 +979,44 @@
         osc.connect(gain);
         gain.connect(audioCtx.destination);
 
+        if (isBeam) {
+          osc.type = "triangle";
+          osc.frequency.setValueAtTime(320, now);
+          osc.frequency.linearRampToValueAtTime(410, now + 0.08);
+          gain.gain.setValueAtTime(0.05, now);
+          gain.gain.linearRampToValueAtTime(0.004, now + 0.08);
+          osc.start(now);
+          osc.stop(now + 0.08);
+          return;
+        }
+
         osc.type = isEnemy ? "square" : "sawtooth";
         osc.frequency.setValueAtTime(isEnemy ? 420 : 840, now);
         osc.frequency.exponentialRampToValueAtTime(isEnemy ? 90 : 130, now + 0.14);
 
-        gain.gain.setValueAtTime(isEnemy ? 0.08 : 0.13, now);
+        gain.gain.setValueAtTime(isEnemy ? 0.08 : 0.11, now);
         gain.gain.linearRampToValueAtTime(0.005, now + 0.14);
 
         osc.start(now);
         osc.stop(now + 0.14);
+      }
+
+      function playWeaponChangeSound() {
+        if (!audioEnabled) return;
+        initAudio();
+        const now = audioCtx.currentTime;
+        const osc = audioCtx.createOscillator();
+        const gain = audioCtx.createGain();
+        osc.type = "triangle";
+        osc.frequency.setValueAtTime(440, now);
+        osc.frequency.setValueAtTime(660, now + 0.08);
+        osc.frequency.setValueAtTime(880, now + 0.16);
+        gain.gain.setValueAtTime(0.14, now);
+        gain.gain.linearRampToValueAtTime(0.004, now + 0.26);
+        osc.connect(gain);
+        gain.connect(audioCtx.destination);
+        osc.start(now);
+        osc.stop(now + 0.26);
       }
 
       function playExplosionSound(major = false) {
@@ -831,15 +1107,46 @@
         return Math.random() * (max - min) + min;
       }
 
-      function getCurrentTheme() {
-        return STAGE_THEMES[(currentStage - 1) % STAGE_THEMES.length];
+      // Gera um fundo exclusivo por fase (com variação de posição/inclinação a cada ciclo de 16 fases)
+      function getStageBackdrop(stageNum) {
+        const base = STAGE_BACKDROPS[(stageNum - 1) % STAGE_BACKDROPS.length];
+        const cycle = Math.floor((stageNum - 1) / STAGE_BACKDROPS.length);
+        const posX = 0.26 + (((stageNum * 37) % 49) / 100);
+        const posY = 0.22 + (((stageNum * 29) % 34) / 100);
+        const radius = 78 + ((stageNum * 13) % 36);
+        const tilt = ((stageNum * 0.42) % 1.2) - 0.6 + cycle * 0.15;
+
+        return {
+          ...base,
+          name: cycle > 0 ? `${base.name} · SETOR ${cycle + 1}` : base.name,
+          posX,
+          posY,
+          radius,
+          tilt
+        };
       }
 
-      function getBossHpForLevel(bossLevel) {
-        if (bossLevel === 1) return 30;
-        if (bossLevel === 2) return 50;
-        if (bossLevel === 3) return 70;
-        return 100;
+      function getCurrentWeapon() {
+        const idx = (currentStage - 1) % WEAPONS.length;
+        return WEAPONS[idx];
+      }
+
+      function hasShieldCircle() {
+        const m = getCurrentWeapon().mode;
+        return m === "shield_orb" || m === "shield_triple";
+      }
+
+      function getStageGoalFor(stageNum) {
+        return 3500 + Math.min(12000, (stageNum - 1) * 180);
+      }
+
+      function isBossStage(stageNum) {
+        return stageNum % 5 === 0;
+      }
+
+      function getBossHpForStage(stageNum) {
+        const bossNum = Math.floor(stageNum / 5);
+        return 45 + bossNum * 25;
       }
 
       function triggerStageBanner(sub, title) {
@@ -850,7 +1157,7 @@
       }
 
       function createSpace() {
-        stars = Array.from({ length: 140 }, () => ({
+        stars = Array.from({ length: 145 }, () => ({
           x: rand(0, WORLD.width),
           y: rand(0, WORLD.height),
           size: rand(0.7, 1.9),
@@ -861,88 +1168,109 @@
       }
 
       function spawnWave(stageNum) {
-        const theme = STAGE_THEMES[(stageNum - 1) % STAGE_THEMES.length];
-        const speedBonus = Math.min(180, stageNum * 2.2);
-        const extraHp = Math.floor((stageNum - 1) / 8);
+        const backdrop = getStageBackdrop(stageNum);
+        const speedBonus = Math.min(190, stageNum * 1.1);
+        const extraHp = Math.floor((stageNum - 1) / 4);
 
         obstacles = [];
         enemies = [];
 
-        const obsCount = Math.min(8, 5 + Math.floor(stageNum / 15));
+        const obsCount = Math.min(8, 4 + Math.floor(stageNum / 18));
         for (let i = 0; i < obsCount; i++) {
           obstacles.push({
-            type: theme.obsType,
+            type: backdrop.obsType,
             x: rand(45, WORLD.width - 45),
             y: rand(-550, -40),
-            r: rand(16, 27),
-            speed: rand(115, 175) + speedBonus,
+            r: rand(16, 26),
+            speed: rand(110, 170) + speedBonus * 0.7,
             rot: rand(0, Math.PI * 2),
             rotSpeed: rand(-2, 2),
             pulse: rand(0, Math.PI * 2),
-            vertices: Array.from({ length: 8 }, () => rand(0.76, 1.15))
+            hp: 1.5,
+            vertices: Array.from({ length: 8 }, () => rand(0.78, 1.14))
           });
         }
 
-        const enemyCount = Math.min(8, 5 + Math.floor(stageNum / 12));
+        const enemyCount = Math.min(9, 5 + Math.floor(stageNum / 14));
         for (let i = 0; i < enemyCount; i++) {
           enemies.push({
-            type: theme.enemyType,
+            type: backdrop.enemyType,
             x: 70 + i * ((WORLD.width - 140) / Math.max(1, enemyCount - 1)),
-            y: rand(-360, -60),
-            r: 20,
-            speed: rand(95, 140) + speedBonus * 0.85,
+            y: rand(-380, -60),
+            r: 22,
+            speed: rand(95, 140) + speedBonus * 0.65,
             swayOffset: rand(0, Math.PI * 2),
             hp: 2 + extraHp,
             maxHp: 2 + extraHp,
-            shootCooldown: rand(1.5, 4.0)
+            shootCooldown: rand(1.4, 3.8)
           });
         }
       }
 
-      function spawnBoss(bossLevel) {
+      function spawnBoss(stageNum) {
         playAlarmSound();
-        const maxHp = getBossHpForLevel(bossLevel);
+        const bossNum = Math.floor(stageNum / 5);
+        const maxHp = getBossHpForStage(stageNum);
         boss = {
-          level: bossLevel,
-          name: `NAVE-MÃE TITÃ MK-${bossLevel}`,
+          level: bossNum,
+          name: `NAVE-MÃE TITÃ MK-${bossNum}`,
           x: WORLD.width / 2,
-          y: -110,
-          targetY: 115,
-          w: 170,
-          h: 82,
-          vx: 115 + Math.min(120, bossLevel * 12),
+          y: -115,
+          targetY: 118,
+          w: 184,
+          h: 88,
+          vx: 115 + Math.min(130, bossNum * 8),
           hp: maxHp,
           maxHp: maxHp,
-          fireCooldown: 1.2
+          fireCooldown: 1.25
         };
-        triggerStageBanner(`ALERTA DE CHEFÃO · ${nextBossScore} PTS`, boss.name);
+        triggerStageBanner(`CHEFÃO DA FASE ${String(stageNum).padStart(4, "0")}`, boss.name);
+      }
+
+      function advanceToStage(nextStage) {
+        if (nextStage > MAX_STAGES) {
+          state = "VICTORY";
+          beamActive = false;
+          showOverlay(
+            "LENDA SUPREMA DO UNIVERSO!",
+            "1.000 FASES CONCLUÍDAS!",
+            "Incrível, Marcelo! Você completou todas as 1.000 fases de Marcelo Space!",
+            "JOGAR NOVAMENTE",
+            true,
+            false
+          );
+          return;
+        }
+
+        currentStage = nextStage;
+        stageStartScore = score;
+        stageScoreGoal = getStageGoalFor(currentStage);
+        bossSpawnedInStage = false;
+        beamActive = false;
+
+        const backdrop = getStageBackdrop(currentStage);
+        const w = getCurrentWeapon();
+        playWeaponChangeSound();
+        spawnWave(currentStage);
+        triggerStageBanner(
+          `FASE ${String(currentStage).padStart(4, "0")} / 1000`,
+          `${backdrop.name} · ${w.name}`
+        );
       }
 
       function checkStageProgression() {
-        const waveTier = Math.floor(score / 3000);
-        if (waveTier > lastWaveTier) {
-          lastWaveTier = waveTier;
-          currentStage = Math.min(MAX_STAGES, waveTier + 1);
-          const theme = getCurrentTheme();
-          spawnWave(currentStage);
-          triggerStageBanner(`FASE ${String(currentStage).padStart(2, "0")} / 100`, theme.name);
+        const stageEarned = score - stageStartScore;
 
-          if (currentStage >= MAX_STAGES && score >= 300000) {
-            state = "VICTORY";
-            showOverlay(
-              "CAMPEÃO GALÁCTICO!",
-              "100 FASES CONCLUÍDAS!",
-              "Incrível, Marcelo! Você dominou todas as 100 fases do universo!",
-              "JOGAR NOVAMENTE",
-              true,
-              false
-            );
-          }
+        if (isBossStage(currentStage) && !bossSpawnedInStage && !boss && stageEarned >= stageScoreGoal * 0.6) {
+          bossSpawnedInStage = true;
+          spawnBoss(currentStage);
+          return;
         }
 
-        if (!boss && score >= nextBossScore) {
-          const bossNumber = Math.floor(nextBossScore / 10000);
-          spawnBoss(bossNumber);
+        if (boss) return;
+
+        if (stageEarned >= stageScoreGoal && (!isBossStage(currentStage) || bossSpawnedInStage)) {
+          advanceToStage(currentStage + 1);
         }
       }
 
@@ -950,12 +1278,16 @@
         initAudio();
         resizeCanvas();
         score = 0;
-        lives = 3;
+        lives = INITIAL_LIVES;
         currentStage = 1;
-        lastWaveTier = 0;
-        nextBossScore = 10000;
+        stageStartScore = 0;
+        stageScoreGoal = getStageGoalFor(1);
+        bossSpawnedInStage = false;
         boss = null;
         boostEnergy = 100;
+        fireTimer = 0;
+        laserSoundTimer = 0;
+        beamActive = false;
         invincible = 0;
         damageFlash = 0;
         shake = 0;
@@ -970,7 +1302,8 @@
         state = "PLAYING";
         ui.overlay.classList.add("hidden");
         ui.finalScoreBox.classList.add("hidden");
-        triggerStageBanner("FASE 01 / 100", STAGE_THEMES[0].name);
+        const firstBackdrop = getStageBackdrop(1);
+        triggerStageBanner("FASE 0001 / 1000 · 10 VIDAS", `${firstBackdrop.name} · ${WEAPONS[0].name}`);
         updateHUD();
       }
 
@@ -981,7 +1314,7 @@
         ui.restartButton.textContent = btnText;
         ui.heroImageBox.classList.toggle("hidden", !showHero);
         ui.controlsTipBox.classList.toggle("hidden", !showHero);
-        ui.finalStageText.textContent = `FASE ALCANÇADA: ${String(currentStage).padStart(2, "0")}/100`;
+        ui.finalStageText.textContent = `FASE ALCANÇADA: ${String(currentStage).padStart(4, "0")}/1000`;
         ui.finalScore.textContent = String(score).padStart(4, "0");
         ui.finalScoreBox.classList.toggle("hidden", !showScore);
         ui.overlay.classList.remove("hidden");
@@ -990,6 +1323,7 @@
       function togglePause() {
         if (state === "PLAYING") {
           state = "PAUSED";
+          beamActive = false;
           showOverlay("PAUSA", "JOGO PAUSADO", "Toque em CONTINUAR para voltar à missão.", "CONTINUAR", false, false);
         } else if (state === "PAUSED") {
           state = "PLAYING";
@@ -1016,16 +1350,206 @@
         if (showBoom) boomTexts.push({ x, y, life: 0.75 });
       }
 
-      function fireLaser() {
-        if (fireTimer > 0 || state !== "PLAYING") return;
-        if (currentStage >= 5) {
-          lasers.push({ x: player.x - 10, y: player.y - 24, speed: 680 });
-          lasers.push({ x: player.x + 10, y: player.y - 24, speed: 680 });
-        } else {
-          lasers.push({ x: player.x, y: player.y - 28, speed: 660 });
+      function spawnProjectile(x, y, angleDeg = 0, speed = 690, color = "#ffb55e", waveAmp = 0) {
+        const rad = (angleDeg * Math.PI) / 180;
+        lasers.push({
+          x,
+          y,
+          baseX: x,
+          vx: Math.sin(rad) * speed,
+          vy: -Math.cos(rad) * speed,
+          angle: rad,
+          color,
+          waveAmp,
+          age: 0
+        });
+      }
+
+      function triggerWeaponFire(dt) {
+        if (state !== "PLAYING") return;
+        const w = getCurrentWeapon();
+
+        if (w.mode === "short_laser") {
+          beamActive = true;
+          currentBeamLen = w.beamLen;
+          currentBeamWidth = w.beamWidth;
+          currentBeamColor = w.color;
+          laserSoundTimer -= dt;
+          if (laserSoundTimer <= 0) {
+            playLaserSound(false, true);
+            laserSoundTimer = 0.09;
+          }
+          return;
         }
-        playLaserSound(false);
-        fireTimer = 0.18;
+
+        beamActive = false;
+        if (fireTimer > 0) return;
+
+        switch (w.mode) {
+          case "double":
+            spawnProjectile(player.x - 11, player.y - 24, 0, 700, w.color);
+            spawnProjectile(player.x + 11, player.y - 24, 0, 700, w.color);
+            break;
+
+          case "triple":
+            spawnProjectile(player.x, player.y - 28, 0, 710, w.color);
+            spawnProjectile(player.x - 13, player.y - 20, -11, 700, w.color);
+            spawnProjectile(player.x + 13, player.y - 20, 11, 700, w.color);
+            break;
+
+          case "shield_orb":
+            spawnProjectile(player.x - 10, player.y - 24, 0, 700, w.color);
+            spawnProjectile(player.x + 10, player.y - 24, 0, 700, w.color);
+            break;
+
+          case "quad":
+            spawnProjectile(player.x - 8, player.y - 26, 0, 720, w.color);
+            spawnProjectile(player.x + 8, player.y - 26, 0, 720, w.color);
+            spawnProjectile(player.x - 19, player.y - 16, -18, 700, w.color);
+            spawnProjectile(player.x + 19, player.y - 16, 18, 700, w.color);
+            break;
+
+          case "fan5":
+            spawnProjectile(player.x - 12, player.y - 24, 0, 730, "#ffb55e");
+            spawnProjectile(player.x, player.y - 28, 0, 740, "#42f2d0");
+            spawnProjectile(player.x + 12, player.y - 24, 0, 730, "#ffb55e");
+            spawnProjectile(player.x - 21, player.y - 12, -32, 700, "#ff7c3b");
+            spawnProjectile(player.x + 21, player.y - 12, 32, 700, "#ff7c3b");
+            break;
+
+          case "wave2":
+            spawnProjectile(player.x - 14, player.y - 24, 0, 690, w.color, 18);
+            spawnProjectile(player.x + 14, player.y - 24, 0, 690, w.color, -18);
+            break;
+
+          case "shield_triple":
+            spawnProjectile(player.x, player.y - 28, 0, 720, w.color);
+            spawnProjectile(player.x - 14, player.y - 20, -12, 710, "#42f2d0");
+            spawnProjectile(player.x + 14, player.y - 20, 12, 710, "#42f2d0");
+            break;
+
+          case "rapid":
+            spawnProjectile(player.x + Math.sin(wavePhase * 18) * 10, player.y - 26, 0, 760, w.color);
+            break;
+
+          case "star5":
+            [-26, -13, 0, 13, 26].forEach((ang, idx) => {
+              spawnProjectile(player.x + (idx - 2) * 7, player.y - 22, ang, 720, w.color);
+            });
+            break;
+        }
+
+        playLaserSound(false, false);
+        fireTimer = w.cooldown;
+      }
+
+      function applyBeamDamage(dt) {
+        if (!beamActive) return;
+        const w = getCurrentWeapon();
+        const dmg = (w.beamDps || 14) * dt;
+        const halfBeam = currentBeamWidth * 0.55;
+        const bottomY = player.y - 24;
+        const topY = Math.max(0, bottomY - currentBeamLen);
+
+        if (boss && boss.y + boss.h * 0.45 >= topY && boss.y - boss.h * 0.45 <= bottomY) {
+          if (Math.abs(boss.x - player.x) <= boss.w * 0.48 + halfBeam) {
+            boss.hp -= dmg;
+            if (Math.random() < 0.3) {
+              score += 5;
+              particles.push({
+                x: player.x + rand(-halfBeam, halfBeam),
+                y: boss.y + boss.h * 0.35,
+                vx: rand(-110, 110),
+                vy: rand(40, 150),
+                life: 0.22,
+                maxLife: 0.22,
+                size: rand(2, 4),
+                color: currentBeamColor
+              });
+            }
+            if (boss.hp <= 0) handleBossDefeated();
+          }
+        }
+
+        for (const a of obstacles) {
+          if (a.y >= topY && a.y <= bottomY && Math.abs(a.x - player.x) <= a.r + halfBeam) {
+            a.hp -= dmg;
+            if (a.hp <= 0) {
+              score += 75;
+              addExplosion(a.x, a.y, "#ffb55e", true);
+              a.y = rand(-260, -60);
+              a.x = rand(40, WORLD.width - 40);
+              a.hp = 1.5;
+            }
+          }
+        }
+
+        for (const e of enemies) {
+          if (e.y >= topY && e.y <= bottomY && Math.abs(e.x - player.x) <= e.r + halfBeam) {
+            e.hp -= dmg;
+            if (e.hp <= 0) {
+              score += 150;
+              addExplosion(e.x, e.y, "#ff7768", true);
+              e.y = rand(-320, -60);
+              e.x = rand(50, WORLD.width - 50);
+              e.hp = e.maxHp;
+            }
+          }
+        }
+      }
+
+      function updateShieldCircle(dt) {
+        if (!hasShieldCircle()) return;
+        const isDouble = getCurrentWeapon().mode === "shield_triple";
+        shieldAngle += (isDouble ? 5.2 : 4.2) * dt;
+        const radius = 56;
+        const orbCount = isDouble ? 4 : 2;
+
+        for (let o = 0; o < orbCount; o++) {
+          const ang = shieldAngle + (o * Math.PI * 2) / orbCount;
+          const ox = player.x + Math.cos(ang) * radius;
+          const oy = player.y + Math.sin(ang) * radius;
+
+          for (let i = enemyLasers.length - 1; i >= 0; i--) {
+            if (Math.hypot(enemyLasers[i].x - ox, enemyLasers[i].y - oy) < 16) {
+              addExplosion(enemyLasers[i].x, enemyLasers[i].y, "#42f2d0", false, 5);
+              enemyLasers.splice(i, 1);
+            }
+          }
+
+          for (const a of obstacles) {
+            if (Math.hypot(a.x - ox, a.y - oy) < a.r + 14) {
+              score += 75;
+              addExplosion(a.x, a.y, "#ffb55e", true);
+              a.y = rand(-260, -60);
+              a.x = rand(40, WORLD.width - 40);
+            }
+          }
+
+          for (const e of enemies) {
+            if (Math.hypot(e.x - ox, e.y - oy) < e.r + 14) {
+              e.hp -= 12 * dt;
+              if (e.hp <= 0) {
+                score += 150;
+                addExplosion(e.x, e.y, "#ff7768", true);
+                e.y = rand(-320, -60);
+                e.x = rand(50, WORLD.width - 50);
+                e.hp = e.maxHp;
+              }
+            }
+          }
+        }
+      }
+
+      function handleBossDefeated() {
+        if (!boss) return;
+        addExplosion(boss.x, boss.y, "#ffb55e", true, 44);
+        addExplosion(boss.x - 45, boss.y + 15, "#ff5545", false, 24);
+        addExplosion(boss.x + 45, boss.y - 10, "#42f2d0", false, 24);
+        score += 1500;
+        lives = Math.min(MAX_LIVES, lives + 1);
+        boss = null;
+        triggerStageBanner("CHEFÃO DERROTADO! +1 VIDA", "AVANÇANDO DE SETOR...");
       }
 
       function damagePlayer() {
@@ -1039,15 +1563,18 @@
 
         if (lives <= 0) {
           state = "GAMEOVER";
+          beamActive = false;
           playExplosionSound(true);
           showOverlay("FIM DE MISSÃO", "NAVE DESTRUÍDA", "Seu escudo falhou! Tente novamente.", "JOGAR NOVAMENTE", true, false);
         }
       }
 
       function updateHUD() {
-        ui.stage.textContent = `${String(currentStage).padStart(2, "0")}/100`;
+        const w = getCurrentWeapon();
+        ui.stage.textContent = `${String(currentStage).padStart(4, "0")}/1000`;
         ui.score.textContent = String(score).padStart(4, "0");
         ui.lives.textContent = Math.max(0, lives);
+        ui.weaponTag.textContent = `ARMA ${String(w.id).padStart(2, "0")}/10: ${w.name}`;
 
         if (boss) {
           ui.goalLabel.textContent = "CHEFÃO HP";
@@ -1056,11 +1583,11 @@
           ui.progressFill.style.background = "linear-gradient(90deg, #ff5545, #ffb55e)";
           ui.progressCount.textContent = bossPct + "%";
         } else {
-          ui.goalLabel.textContent = "PRÓX. FASE";
-          const stageProgress = Math.min(100, Math.round(((score % 3000) / 3000) * 100));
-          ui.progressFill.style.width = stageProgress + "%";
+          ui.goalLabel.textContent = isBossStage(currentStage) ? "CHEFÃO EM" : "PRÓX. FASE";
+          const stagePct = Math.min(100, Math.round(((score - stageStartScore) / Math.max(1, stageScoreGoal)) * 100));
+          ui.progressFill.style.width = stagePct + "%";
           ui.progressFill.style.background = "linear-gradient(90deg, var(--blue), var(--cyan))";
-          ui.progressCount.textContent = stageProgress + "%";
+          ui.progressCount.textContent = stagePct + "%";
         }
 
         ui.boostFill.style.width = Math.round(boostEnergy) + "%";
@@ -1070,6 +1597,7 @@
       function update(dt) {
         if (state !== "PLAYING") return;
 
+        wavePhase += dt;
         fireTimer = Math.max(0, fireTimer - dt);
         invincible = Math.max(0, invincible - dt);
         damageFlash = Math.max(0, damageFlash - dt);
@@ -1090,7 +1618,14 @@
         if (keys.right) player.x += player.speed * speedMult * dt;
         player.x = Math.max(32, Math.min(WORLD.width - 32, player.x));
 
-        if (keys.fire) fireLaser();
+        updateShieldCircle(dt);
+
+        if (keys.fire) {
+          triggerWeaponFire(dt);
+          applyBeamDamage(dt);
+        } else {
+          beamActive = false;
+        }
 
         for (const s of stars) {
           s.y += s.speed * (isBoosting ? 1.8 : 1) * dt;
@@ -1101,8 +1636,17 @@
         }
 
         for (let i = lasers.length - 1; i >= 0; i--) {
-          lasers[i].y -= lasers[i].speed * dt;
-          if (lasers[i].y < -20) lasers.splice(i, 1);
+          const l = lasers[i];
+          l.age += dt;
+          l.y += l.vy * dt;
+          if (l.waveAmp) {
+            l.x = l.baseX + Math.sin(l.age * 16) * l.waveAmp;
+          } else {
+            l.x += l.vx * dt;
+          }
+          if (l.y < -30 || l.x < -30 || l.x > WORLD.width + 30) {
+            lasers.splice(i, 1);
+          }
         }
 
         for (let i = enemyLasers.length - 1; i >= 0; i--) {
@@ -1121,32 +1665,32 @@
 
         if (boss) {
           if (boss.y < boss.targetY) {
-            boss.y += 90 * dt;
+            boss.y += 85 * dt;
           } else {
             boss.x += boss.vx * dt;
-            if (boss.x > WORLD.width - 105) {
-              boss.x = WORLD.width - 105;
+            if (boss.x > WORLD.width - 110) {
+              boss.x = WORLD.width - 110;
               boss.vx = -Math.abs(boss.vx);
-            } else if (boss.x < 105) {
-              boss.x = 105;
+            } else if (boss.x < 110) {
+              boss.x = 110;
               boss.vx = Math.abs(boss.vx);
             }
           }
 
           boss.fireCooldown -= dt;
           if (boss.fireCooldown <= 0 && boss.y >= boss.targetY - 5) {
-            playLaserSound(true);
-            const spread = [-110, 0, 110];
+            playLaserSound(true, false);
+            const spread = [-130, -55, 55, 130];
             for (const sx of spread) {
               enemyLasers.push({
-                x: boss.x + sx * 0.45,
-                y: boss.y + 38,
+                x: boss.x + sx * 0.35,
+                y: boss.y + 40,
                 vx: sx,
-                vy: 290 + Math.min(140, boss.level * 15),
+                vy: 280 + Math.min(150, boss.level * 8),
                 color: "#ff5545"
               });
             }
-            boss.fireCooldown = Math.max(0.65, 1.45 - boss.level * 0.08);
+            boss.fireCooldown = Math.max(0.75, 1.5 - boss.level * 0.04);
           }
 
           for (let i = lasers.length - 1; i >= 0; i--) {
@@ -1158,14 +1702,7 @@
               addExplosion(l.x, l.y, "#42f2d0", false, 6);
 
               if (boss.hp <= 0) {
-                addExplosion(boss.x, boss.y, "#ffb55e", true, 42);
-                addExplosion(boss.x - 45, boss.y + 15, "#ff5545", false, 24);
-                addExplosion(boss.x + 45, boss.y - 10, "#42f2d0", false, 24);
-                score += 1500;
-                lives = Math.min(5, lives + 1);
-                nextBossScore += 10000;
-                triggerStageBanner("CHEFÃO DESTRUÍDO! +1 VIDA", `PRÓXIMO BOSS: ${nextBossScore} PTS`);
-                boss = null;
+                handleBossDefeated();
                 break;
               }
             }
@@ -1183,6 +1720,7 @@
           if (a.y > WORLD.height + 40) {
             a.y = rand(-220, -40);
             a.x = rand(40, WORLD.width - 40);
+            a.hp = 1.5;
           }
           if (Math.hypot(a.x - player.x, a.y - player.y) < a.r + 18) {
             a.y = rand(-260, -60);
@@ -1195,6 +1733,7 @@
               addExplosion(a.x, a.y, "#ffb55e", true);
               a.y = rand(-260, -60);
               a.x = rand(40, WORLD.width - 40);
+              a.hp = 1.5;
               break;
             }
           }
@@ -1202,18 +1741,18 @@
 
         for (const e of enemies) {
           e.y += e.speed * dt;
-          if (e.type === "drone" || e.type === "viper") {
+          if (e.type === "wasp" || e.type === "phoenix" || e.type === "mantis") {
             e.x += Math.sin(e.y * 0.024 + e.swayOffset) * 115 * dt;
           } else {
-            e.x += Math.sin(e.y * 0.015 + e.swayOffset) * 55 * dt;
+            e.x += Math.sin(e.y * 0.015 + e.swayOffset) * 58 * dt;
           }
           e.x = Math.max(32, Math.min(WORLD.width - 32, e.x));
 
-          if (currentStage >= 3 && e.y > 40 && e.y < WORLD.height * 0.55) {
+          if (currentStage >= 2 && e.y > 40 && e.y < WORLD.height * 0.55) {
             e.shootCooldown -= dt;
             if (e.shootCooldown <= 0) {
-              enemyLasers.push({ x: e.x, y: e.y + 18, vx: 0, vy: 280, color: "#ffb55e" });
-              e.shootCooldown = rand(2.8, 5.2);
+              enemyLasers.push({ x: e.x, y: e.y + 18, vx: 0, vy: 275, color: "#ffb55e" });
+              e.shootCooldown = rand(2.6, 5.0);
             }
           }
 
@@ -1260,6 +1799,107 @@
 
         checkStageProgression();
         updateHUD();
+      }
+
+      // RENDERIZAÇÃO DE CADA FUNDO / PLANETA DA FASE
+      function drawStageBackdrop(bg) {
+        const skyGrad = ctx.createLinearGradient(0, 0, 0, WORLD.height);
+        skyGrad.addColorStop(0, bg.skyTop);
+        skyGrad.addColorStop(1, bg.skyBottom);
+        ctx.fillStyle = skyGrad;
+        ctx.fillRect(0, 0, WORLD.width, WORLD.height);
+
+        const px = WORLD.width * bg.posX;
+        const py = WORLD.height * bg.posY;
+        const pr = bg.radius;
+
+        const neb = ctx.createRadialGradient(px, py, 20, px, py, pr * 4.2);
+        neb.addColorStop(0, bg.nebula);
+        neb.addColorStop(1, "rgba(0, 0, 0, 0)");
+        ctx.fillStyle = neb;
+        ctx.fillRect(0, 0, WORLD.width, WORLD.height);
+
+        ctx.save();
+        ctx.translate(px, py);
+
+        // Anel traseiro (quando houver)
+        if (bg.planetStyle === "ringed" || bg.planetStyle === "doubleRing") {
+          ctx.save();
+          ctx.rotate(bg.tilt);
+          ctx.strokeStyle = bg.ringColor;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, pr * 1.9, pr * 0.42, 0, Math.PI, Math.PI * 2);
+          ctx.stroke();
+          if (bg.planetStyle === "doubleRing") {
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, pr * 2.25, pr * 0.52, 0, Math.PI, Math.PI * 2);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Corpo principal do planeta / sol / lua
+        ctx.save();
+        ctx.beginPath();
+        ctx.arc(0, 0, pr, 0, Math.PI * 2);
+        ctx.clip();
+
+        const pGrad = ctx.createLinearGradient(-pr, -pr, pr, pr);
+        pGrad.addColorStop(0, bg.planetLight);
+        pGrad.addColorStop(1, bg.planetDark);
+        ctx.fillStyle = pGrad;
+        ctx.fillRect(-pr, -pr, pr * 2, pr * 2);
+
+        if (bg.planetStyle === "banded") {
+          ctx.fillStyle = "rgba(255, 255, 255, 0.14)";
+          ctx.fillRect(-pr, -pr * 0.38, pr * 2, pr * 0.18);
+          ctx.fillStyle = "rgba(0, 0, 0, 0.25)";
+          ctx.fillRect(-pr, pr * 0.08, pr * 2, pr * 0.22);
+        } else if (bg.planetStyle === "cratered" || bg.planetStyle === "moon") {
+          ctx.fillStyle = "rgba(0, 0, 0, 0.22)";
+          ctx.beginPath();
+          ctx.arc(-pr * 0.35, -pr * 0.25, pr * 0.22, 0, Math.PI * 2);
+          ctx.arc(pr * 0.3, pr * 0.2, pr * 0.16, 0, Math.PI * 2);
+          ctx.arc(pr * 0.1, -pr * 0.45, pr * 0.12, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (bg.planetStyle === "sun") {
+          ctx.fillStyle = "rgba(255, 255, 255, 0.28)";
+          ctx.beginPath();
+          ctx.arc(-pr * 0.2, -pr * 0.2, pr * 0.55, 0, Math.PI * 2);
+          ctx.fill();
+        }
+        ctx.restore();
+
+        // Anel frontal (quando houver)
+        if (bg.planetStyle === "ringed" || bg.planetStyle === "doubleRing") {
+          ctx.save();
+          ctx.rotate(bg.tilt);
+          ctx.strokeStyle = bg.ringColor;
+          ctx.lineWidth = 4;
+          ctx.beginPath();
+          ctx.ellipse(0, 0, pr * 1.9, pr * 0.42, 0, 0, Math.PI);
+          ctx.stroke();
+          if (bg.planetStyle === "doubleRing") {
+            ctx.lineWidth = 2;
+            ctx.beginPath();
+            ctx.ellipse(0, 0, pr * 2.25, pr * 0.52, 0, 0, Math.PI);
+            ctx.stroke();
+          }
+          ctx.restore();
+        }
+
+        // Lua secundária orbitando o planeta
+        const moonAng = wavePhase * 0.5 + currentStage;
+        const mx = Math.cos(moonAng) * (pr * 1.45);
+        const my = Math.sin(moonAng) * (pr * 0.75);
+        ctx.fillStyle = bg.accent;
+        ctx.beginPath();
+        ctx.arc(mx, my, Math.max(5, pr * 0.11), 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
       }
 
       function drawObstacle(a) {
@@ -1340,72 +1980,148 @@
         ctx.save();
         ctx.translate(e.x, e.y);
 
-        if (e.type === "drone") {
-          ctx.fillStyle = "#2563eb";
-          ctx.strokeStyle = "#42f2d0";
-          ctx.lineWidth = 2;
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.arc(-8, -15, 2.5, 0, Math.PI * 2);
+        ctx.arc(8, -15, 2.5, 0, Math.PI * 2);
+        ctx.fill();
+
+        if (e.type === "saucer") {
+          const grad = ctx.createLinearGradient(-24, 0, 24, 0);
+          grad.addColorStop(0, "#1d4ed8");
+          grad.addColorStop(0.5, "#38bdf8");
+          grad.addColorStop(1, "#1d4ed8");
+          ctx.fillStyle = grad;
+          ctx.strokeStyle = "#e0f2fe";
+          ctx.lineWidth = 1.6;
           ctx.beginPath();
-          ctx.ellipse(0, 0, 22, 11, 0, 0, Math.PI * 2);
+          ctx.ellipse(0, 2, 24, 9, 0, 0, Math.PI * 2);
           ctx.fill();
           ctx.stroke();
+
+          ctx.fillStyle = "#42f2d0";
+          ctx.beginPath();
+          ctx.arc(0, -3, 9, Math.PI, 0);
+          ctx.fill();
+
           ctx.fillStyle = "#ffb55e";
-          ctx.beginPath();
-          ctx.arc(0, -3, 7, 0, Math.PI * 2);
-          ctx.fill();
-        } else if (e.type === "cruiser") {
-          ctx.fillStyle = "#991b1b";
+          [-14, -5, 5, 14].forEach((lx) => {
+            ctx.beginPath();
+            ctx.arc(lx, 3, 2, 0, Math.PI * 2);
+            ctx.fill();
+          });
+        } else if (e.type === "valkyrie") {
+          ctx.fillStyle = "#7f1d1d";
           ctx.strokeStyle = "#fbbf24";
-          ctx.lineWidth = 2;
+          ctx.lineWidth = 1.8;
           ctx.beginPath();
-          ctx.moveTo(0, 22);
-          ctx.lineTo(24, 4);
-          ctx.lineTo(18, -18);
-          ctx.lineTo(-18, -18);
-          ctx.lineTo(-24, 4);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        } else if (e.type === "phantom") {
-          ctx.fillStyle = "#6d28d9";
-          ctx.strokeStyle = "#c4b5fd";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(0, 22);
-          ctx.lineTo(22, -16);
-          ctx.lineTo(0, -4);
-          ctx.lineTo(-22, -16);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        } else if (e.type === "viper") {
-          ctx.fillStyle = "#be123c";
-          ctx.strokeStyle = "#fda4af";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(-14, 22);
-          ctx.lineTo(-22, -16);
-          ctx.lineTo(0, -6);
-          ctx.lineTo(22, -16);
-          ctx.lineTo(14, 22);
-          ctx.lineTo(0, 8);
-          ctx.closePath();
-          ctx.fill();
-          ctx.stroke();
-        } else {
-          ctx.fillStyle = "#ff5545";
-          ctx.strokeStyle = "#ffb55e";
-          ctx.lineWidth = 1.5;
-          ctx.beginPath();
-          ctx.moveTo(0, 20);
+          ctx.moveTo(0, 23);
+          ctx.lineTo(10, 8);
+          ctx.lineTo(25, 12);
           ctx.lineTo(20, -14);
-          ctx.lineTo(6, -8);
-          ctx.lineTo(0, -16);
-          ctx.lineTo(-6, -8);
+          ctx.lineTo(8, -8);
+          ctx.lineTo(0, -18);
+          ctx.lineTo(-8, -8);
           ctx.lineTo(-20, -14);
+          ctx.lineTo(-25, 12);
+          ctx.lineTo(-10, 8);
           ctx.closePath();
           ctx.fill();
           ctx.stroke();
+
+          ctx.fillStyle = "#fde047";
+          ctx.beginPath();
+          ctx.ellipse(0, 4, 4, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (e.type === "mantis") {
+          ctx.fillStyle = "#065f46";
+          ctx.strokeStyle = "#34d399";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(-12, 24);
+          ctx.lineTo(-6, 6);
+          ctx.lineTo(-24, -6);
+          ctx.lineTo(-14, -18);
+          ctx.lineTo(0, -10);
+          ctx.lineTo(14, -18);
+          ctx.lineTo(24, -6);
+          ctx.lineTo(6, 6);
+          ctx.lineTo(12, 24);
+          ctx.lineTo(0, 12);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#a7f3d0";
+          ctx.beginPath();
+          ctx.arc(0, 0, 5, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (e.type === "phoenix") {
+          const grad = ctx.createLinearGradient(0, -18, 0, 24);
+          grad.addColorStop(0, "#fb923c");
+          grad.addColorStop(1, "#be123c");
+          ctx.fillStyle = grad;
+          ctx.strokeStyle = "#fef08a";
+          ctx.lineWidth = 1.6;
+          ctx.beginPath();
+          ctx.moveTo(0, 24);
+          ctx.lineTo(9, 6);
+          ctx.lineTo(26, -12);
+          ctx.lineTo(12, -16);
+          ctx.lineTo(0, -8);
+          ctx.lineTo(-12, -16);
+          ctx.lineTo(-26, -12);
+          ctx.lineTo(-9, 6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#fffbeb";
+          ctx.beginPath();
+          ctx.arc(0, 5, 4, 0, Math.PI * 2);
+          ctx.fill();
+        } else if (e.type === "nova" || e.type === "wasp") {
+          ctx.fillStyle = "#4c1d95";
+          ctx.strokeStyle = "#c084fc";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(0, 22);
+          ctx.lineTo(22, -4);
+          ctx.lineTo(14, -18);
+          ctx.lineTo(0, -10);
+          ctx.lineTo(-14, -18);
+          ctx.lineTo(-22, -4);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#38bdf8";
+          ctx.beginPath();
+          ctx.ellipse(0, 2, 4.5, 7, 0, 0, Math.PI * 2);
+          ctx.fill();
+        } else {
+          ctx.fillStyle = "#1e293b";
+          ctx.strokeStyle = "#42f2d0";
+          ctx.lineWidth = 1.8;
+          ctx.beginPath();
+          ctx.moveTo(0, 22);
+          ctx.lineTo(22, -6);
+          ctx.lineTo(15, -17);
+          ctx.lineTo(6, -11);
+          ctx.lineTo(0, -19);
+          ctx.lineTo(-6, -11);
+          ctx.lineTo(-15, -17);
+          ctx.lineTo(-22, -6);
+          ctx.closePath();
+          ctx.fill();
+          ctx.stroke();
+
+          ctx.fillStyle = "#ff7c3b";
+          ctx.beginPath();
+          ctx.ellipse(0, 3, 4.5, 8, 0, 0, Math.PI * 2);
+          ctx.fill();
         }
+
         ctx.restore();
       }
 
@@ -1415,10 +2131,10 @@
         ctx.translate(boss.x, boss.y);
 
         ctx.fillStyle = "#38bdf8";
-        ctx.fillRect(-55, -46, 18, 12);
-        ctx.fillRect(37, -46, 18, 12);
+        ctx.fillRect(-62, -48, 20, 12);
+        ctx.fillRect(42, -48, 20, 12);
 
-        const grad = ctx.createLinearGradient(0, -40, 0, 45);
+        const grad = ctx.createLinearGradient(0, -42, 0, 48);
         grad.addColorStop(0, "#1e293b");
         grad.addColorStop(0.5, "#7f1d1d");
         grad.addColorStop(1, "#dc2626");
@@ -1428,43 +2144,146 @@
         ctx.lineWidth = 3;
 
         ctx.beginPath();
-        ctx.moveTo(0, 44);
-        ctx.lineTo(42, 26);
-        ctx.lineTo(86, 12);
-        ctx.lineTo(74, -28);
-        ctx.lineTo(34, -38);
-        ctx.lineTo(-34, -38);
-        ctx.lineTo(-74, -28);
-        ctx.lineTo(-86, 12);
-        ctx.lineTo(-42, 26);
+        ctx.moveTo(0, 46);
+        ctx.lineTo(44, 28);
+        ctx.lineTo(92, 12);
+        ctx.lineTo(78, -30);
+        ctx.lineTo(36, -40);
+        ctx.lineTo(-36, -40);
+        ctx.lineTo(-78, -30);
+        ctx.lineTo(-92, 12);
+        ctx.lineTo(-44, 28);
         ctx.closePath();
         ctx.fill();
         ctx.stroke();
 
         ctx.fillStyle = "#42f2d0";
         ctx.beginPath();
-        ctx.arc(0, 4, 16, 0, Math.PI * 2);
+        ctx.arc(0, 4, 17, 0, Math.PI * 2);
         ctx.fill();
 
         ctx.fillStyle = "#ffb55e";
-        ctx.fillRect(-52, 20, 8, 16);
-        ctx.fillRect(44, 20, 8, 16);
+        ctx.fillRect(-56, 20, 9, 18);
+        ctx.fillRect(47, 20, 9, 18);
 
-        const barW = 140;
+        const barW = 150;
         const hpRatio = Math.max(0, boss.hp / boss.maxHp);
-        ctx.fillStyle = "rgba(0, 0, 0, 0.7)";
-        ctx.fillRect(-barW / 2, -58, barW, 8);
+        ctx.fillStyle = "rgba(0, 0, 0, 0.75)";
+        ctx.fillRect(-barW / 2, -62, barW, 9);
         ctx.fillStyle = "#ff5545";
-        ctx.fillRect(-barW / 2, -58, barW * hpRatio, 8);
+        ctx.fillRect(-barW / 2, -62, barW * hpRatio, 9);
         ctx.strokeStyle = "#ffb55e";
         ctx.lineWidth = 1;
-        ctx.strokeRect(-barW / 2, -58, barW, 8);
+        ctx.strokeRect(-barW / 2, -62, barW, 9);
 
         ctx.restore();
       }
 
+      function drawPlayerShip() {
+        if (invincible > 0 && Math.floor(invincible * 14) % 2 === 0) return;
+
+        ctx.save();
+        ctx.translate(player.x, player.y);
+
+        const flameH = keys.boost ? rand(22, 32) : rand(12, 20);
+        ctx.fillStyle = "#38bdf8";
+        ctx.beginPath();
+        ctx.moveTo(-11, 16);
+        ctx.lineTo(-6, 16 + flameH);
+        ctx.lineTo(-1, 16);
+        ctx.moveTo(1, 16);
+        ctx.lineTo(6, 16 + flameH);
+        ctx.lineTo(11, 16);
+        ctx.fill();
+
+        ctx.fillStyle = "#0ea5e9";
+        ctx.strokeStyle = "#42f2d0";
+        ctx.lineWidth = 1.6;
+        ctx.beginPath();
+        ctx.moveTo(0, -28);
+        ctx.lineTo(24, 18);
+        ctx.lineTo(11, 14);
+        ctx.lineTo(0, 22);
+        ctx.lineTo(-11, 14);
+        ctx.lineTo(-24, 18);
+        ctx.closePath();
+        ctx.fill();
+        ctx.stroke();
+
+        ctx.fillStyle = "#42f2d0";
+        ctx.beginPath();
+        ctx.moveTo(0, -28);
+        ctx.lineTo(9, 14);
+        ctx.lineTo(0, 19);
+        ctx.lineTo(-9, 14);
+        ctx.closePath();
+        ctx.fill();
+
+        ctx.fillStyle = "#050d14";
+        ctx.beginPath();
+        ctx.ellipse(0, -3, 4.5, 10, 0, 0, Math.PI * 2);
+        ctx.fill();
+
+        ctx.restore();
+
+        if (hasShieldCircle() && state === "PLAYING") {
+          const isDouble = getCurrentWeapon().mode === "shield_triple";
+          const radius = 56;
+          const orbCount = isDouble ? 4 : 2;
+
+          ctx.save();
+          ctx.strokeStyle = "rgba(66, 242, 208, 0.25)";
+          ctx.lineWidth = 1.5;
+          ctx.setLineDash([6, 6]);
+          ctx.beginPath();
+          ctx.arc(player.x, player.y, radius, 0, Math.PI * 2);
+          ctx.stroke();
+          ctx.setLineDash([]);
+
+          for (let o = 0; o < orbCount; o++) {
+            const ang = shieldAngle + (o * Math.PI * 2) / orbCount;
+            const ox = player.x + Math.cos(ang) * radius;
+            const oy = player.y + Math.sin(ang) * radius;
+
+            ctx.fillStyle = "#42f2d0";
+            ctx.beginPath();
+            ctx.arc(ox, oy, 7, 0, Math.PI * 2);
+            ctx.fill();
+
+            ctx.fillStyle = "#ffffff";
+            ctx.beginPath();
+            ctx.arc(ox, oy, 3, 0, Math.PI * 2);
+            ctx.fill();
+          }
+          ctx.restore();
+        }
+      }
+
+      function drawLaserBeam() {
+        if (!beamActive || state !== "PLAYING") return;
+        const flicker = rand(0.88, 1.12);
+        const outerW = currentBeamWidth * flicker;
+        const innerW = Math.max(3, outerW * 0.4);
+        const bottomY = player.y - 26;
+        const topY = Math.max(0, bottomY - currentBeamLen);
+
+        ctx.save();
+        ctx.globalAlpha = 0.32;
+        ctx.fillStyle = currentBeamColor;
+        ctx.fillRect(player.x - outerW * 0.75, topY, outerW * 1.5, bottomY - topY);
+
+        ctx.globalAlpha = 0.85;
+        ctx.fillStyle = currentBeamColor;
+        ctx.fillRect(player.x - outerW * 0.5, topY, outerW, bottomY - topY);
+
+        ctx.globalAlpha = 1;
+        ctx.fillStyle = "#ffffff";
+        ctx.fillRect(player.x - innerW * 0.5, topY, innerW, bottomY - topY);
+        ctx.restore();
+      }
+
       function render() {
-        const theme = getCurrentTheme();
+        const backdrop = getStageBackdrop(currentStage);
         ctx.save();
         const scaleX = canvas.width / WORLD.width;
         const scaleY = canvas.height / WORLD.height;
@@ -1472,31 +2291,7 @@
 
         if (shake > 0) ctx.translate(rand(-shake, shake), rand(-shake, shake));
 
-        ctx.fillStyle = theme.sky;
-        ctx.fillRect(0, 0, WORLD.width, WORLD.height);
-
-        const neb = ctx.createRadialGradient(WORLD.width * 0.55, WORLD.height * 0.4, 25, WORLD.width * 0.55, WORLD.height * 0.4, 380);
-        neb.addColorStop(0, "rgba(25, 96, 134, 0.32)");
-        neb.addColorStop(1, "rgba(4, 12, 19, 0)");
-        ctx.fillStyle = neb;
-        ctx.fillRect(0, 0, WORLD.width, WORLD.height);
-
-        ctx.save();
-        ctx.translate(WORLD.width * 0.62, WORLD.height * 0.38);
-        const planetGrad = ctx.createLinearGradient(-90, -90, 90, 90);
-        planetGrad.addColorStop(0, theme.planet);
-        planetGrad.addColorStop(1, "#071b2b");
-        ctx.fillStyle = planetGrad;
-        ctx.beginPath();
-        ctx.arc(0, 0, 95, 0, Math.PI * 2);
-        ctx.fill();
-        ctx.strokeStyle = "rgba(86, 201, 255, 0.25)";
-        ctx.lineWidth = 3.5;
-        ctx.rotate(-0.32);
-        ctx.beginPath();
-        ctx.ellipse(0, 0, 175, 40, 0, 0, Math.PI * 2);
-        ctx.stroke();
-        ctx.restore();
+        drawStageBackdrop(backdrop);
 
         for (const s of stars) {
           ctx.fillStyle = s.tint === "aqua"
@@ -1507,8 +2302,16 @@
           ctx.fill();
         }
 
-        ctx.fillStyle = "#ffb55e";
-        for (const l of lasers) ctx.fillRect(l.x - 2.5, l.y - 12, 5, 22);
+        drawLaserBeam();
+
+        for (const l of lasers) {
+          ctx.save();
+          ctx.translate(l.x, l.y);
+          ctx.rotate(l.angle || 0);
+          ctx.fillStyle = l.color || "#ffb55e";
+          ctx.fillRect(-2.5, -12, 5, 22);
+          ctx.restore();
+        }
 
         for (const el of enemyLasers) {
           ctx.fillStyle = el.color || "#ff5545";
@@ -1520,35 +2323,7 @@
         obstacles.forEach(drawObstacle);
         enemies.forEach(drawEnemy);
         drawBoss();
-
-        if (!(invincible > 0 && Math.floor(invincible * 14) % 2 === 0)) {
-          ctx.save();
-          ctx.translate(player.x, player.y);
-          const flameH = keys.boost ? rand(24, 34) : rand(14, 22);
-          ctx.fillStyle = "#42f2d0";
-          ctx.beginPath();
-          ctx.moveTo(-8, 16);
-          ctx.lineTo(0, 16 + flameH);
-          ctx.lineTo(8, 16);
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.beginPath();
-          ctx.moveTo(0, -26);
-          ctx.lineTo(22, 18);
-          ctx.lineTo(7, 13);
-          ctx.lineTo(0, 20);
-          ctx.lineTo(-7, 13);
-          ctx.lineTo(-22, 18);
-          ctx.closePath();
-          ctx.fill();
-
-          ctx.fillStyle = "#050d14";
-          ctx.beginPath();
-          ctx.ellipse(0, -2, 4.5, 10, 0, 0, Math.PI * 2);
-          ctx.fill();
-          ctx.restore();
-        }
+        drawPlayerShip();
 
         for (const p of particles) {
           ctx.globalAlpha = Math.max(0, p.life / p.maxLife);
