@@ -453,7 +453,7 @@
       padding: 12px 18px;
     }
 
-    /* CELULAR */
+    /* CELULAR — SEM BOTÕES DE DIREÇÃO/TIRO, CONTROLE DIRETO PELO TOQUE NA TELA */
     @media (max-width: 680px) {
       body {
         padding: 6px;
@@ -500,10 +500,10 @@
       }
 
       .controls-bar {
-        flex-direction: column;
-        align-items: stretch;
-        padding: 8px;
-        gap: 8px;
+        flex-direction: row;
+        align-items: center;
+        padding: 6px 10px;
+        gap: 10px;
       }
 
       .controls-info {
@@ -512,19 +512,23 @@
 
       .thruster-hud {
         max-width: 100%;
+        flex: 1;
+      }
+
+      #leftBtn,
+      #rightBtn,
+      #fireBtn {
+        display: none !important;
       }
 
       .btn-group {
-        width: 100%;
-        display: grid;
-        grid-template-columns: 1fr 1fr 1.3fr auto;
-        gap: 6px;
+        width: auto;
+        display: flex;
       }
 
-      .ctrl-btn {
-        padding: 14px 6px;
+      #pauseBtn {
+        padding: 8px 12px;
         font-size: 11px;
-        text-align: center;
       }
     }
   </style>
@@ -593,7 +597,7 @@
 
           <div class="tips-box" id="controlsTipBox">
             <strong>PC:</strong> Setas / A-D (Mover) · Espaço (Atirar) · Shift (Turbo)<br />
-            <strong>Celular:</strong> Toque e deslize na tela ou use os botões abaixo
+            <strong>Celular:</strong> Toque e deslize o dedo na tela para mover e atirar
           </div>
 
           <div class="score-box hidden" id="finalScoreBox">
@@ -1107,7 +1111,6 @@
         return Math.random() * (max - min) + min;
       }
 
-      // Gera um fundo exclusivo por fase (com variação de posição/inclinação a cada ciclo de 16 fases)
       function getStageBackdrop(stageNum) {
         const base = STAGE_BACKDROPS[(stageNum - 1) % STAGE_BACKDROPS.length];
         const cycle = Math.floor((stageNum - 1) / STAGE_BACKDROPS.length);
