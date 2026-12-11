@@ -559,7 +559,7 @@
         </div>
         <div class="hud-card">
           <span class="hud-label">VIDAS</span>
-          <strong id="livesValue">10</strong>
+          <strong id="livesValue">50</strong>
         </div>
         <div class="hud-card hud-wide">
           <div class="hud-row">
@@ -591,9 +591,9 @@
             <img src="space.jpeg" alt="Marcelo Space" />
           </div>
 
-          <span class="hero-badge" id="overlayKicker">★ 1.000 FASES · 10 VIDAS · FUNDOS DINÂMICOS ★</span>
+          <span class="hero-badge" id="overlayKicker">★ 1.000 FASES · 50 VIDAS · FUNDOS DINÂMICOS ★</span>
           <h2 id="overlayTitle">PRONTO PARA DECOLAR?</h2>
-          <p id="overlayText">Comece com 10 vidas! A cada fase o fundo e o planeta mudam, sua arma gira e os Chefões aparecem a cada 5 fases.</p>
+          <p id="overlayText">Comece com 50 vidas! A cada fase o fundo e o planeta mudam, sua arma gira e os Chefões aparecem a cada 5 fases.</p>
 
           <div class="tips-box" id="controlsTipBox">
             <strong>PC:</strong> Setas / A-D (Mover) · Espaço (Atirar) · Shift (Turbo)<br />
@@ -642,8 +642,8 @@
       const stageWrap = document.getElementById("stageWrap");
       const ctx = canvas.getContext("2d");
 
-      const INITIAL_LIVES = 10;
-      const MAX_LIVES = 15;
+      const INITIAL_LIVES = 50;
+      const MAX_LIVES = 60;
       const MAX_STAGES = 1000;
 
       const ui = {
@@ -1305,7 +1305,7 @@
         ui.overlay.classList.add("hidden");
         ui.finalScoreBox.classList.add("hidden");
         const firstBackdrop = getStageBackdrop(1);
-        triggerStageBanner("FASE 0001 / 1000 · 10 VIDAS", `${firstBackdrop.name} · ${WEAPONS[0].name}`);
+        triggerStageBanner("FASE 0001 / 1000 · 50 VIDAS", `${firstBackdrop.name} · ${WEAPONS[0].name}`);
         updateHUD();
       }
 
