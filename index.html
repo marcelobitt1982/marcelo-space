@@ -694,7 +694,7 @@
       const WEAPONS = [
         { id: 1, name: "CANHÃO DUPLO", mode: "double", cooldown: 0.18, color: "#42f2d0" },
         { id: 2, name: "TRIPLO ANGULADO", mode: "triple", cooldown: 0.18, color: "#38bdf8" },
-        { id: 3, name: "FEIXE LASER CURTO", mode: "short_laser", cooldown: 0.08, beamLen: 220, beamWidth: 11, beamDps: 14, color: "#38bdf8" },
+        { id: 3, name: "FEIXE LASER COMPLETO", mode: "short_laser", cooldown: 0.08, beamWidth: 14, beamDps: 18, color: "#38bdf8" },
         { id: 4, name: "CÍRCULO DE PROTEÇÃO + TIRO", mode: "shield_orb", cooldown: 0.20, color: "#42f2d0" },
         { id: 5, name: "QUÁDRUPLO TÁTICO", mode: "quad", cooldown: 0.17, color: "#a3e635" },
         { id: 6, name: "LEQUE 5 TIROS (3 FRENTE + 2 LADOS)", mode: "fan5", cooldown: 0.18, color: "#ffb55e" },
@@ -932,7 +932,6 @@
       let fireTimer = 0;
       let laserSoundTimer = 0;
       let beamActive = false;
-      let currentBeamLen = 0;
       let currentBeamWidth = 0;
       let currentBeamColor = "#38bdf8";
       let invincible = 0;
@@ -1374,7 +1373,6 @@
 
         if (w.mode === "short_laser") {
           beamActive = true;
-          currentBeamLen = w.beamLen;
           currentBeamWidth = w.beamWidth;
           currentBeamColor = w.color;
           laserSoundTimer -= dt;
@@ -1446,18 +1444,19 @@
         fireTimer = w.cooldown;
       }
 
+      // FEIXE LASER COMPLETO ATÉ O TOPO DA TELA
       function applyBeamDamage(dt) {
         if (!beamActive) return;
         const w = getCurrentWeapon();
-        const dmg = (w.beamDps || 14) * dt;
-        const halfBeam = currentBeamWidth * 0.55;
+        const dmg = (w.beamDps || 18) * dt;
+        const halfBeam = currentBeamWidth * 0.58;
         const bottomY = player.y - 24;
-        const topY = Math.max(0, bottomY - currentBeamLen);
+        const topY = 0;
 
         if (boss && boss.y + boss.h * 0.45 >= topY && boss.y - boss.h * 0.45 <= bottomY) {
           if (Math.abs(boss.x - player.x) <= boss.w * 0.48 + halfBeam) {
             boss.hp -= dmg;
-            if (Math.random() < 0.3) {
+            if (Math.random() < 0.35) {
               score += 5;
               particles.push({
                 x: player.x + rand(-halfBeam, halfBeam),
@@ -2262,20 +2261,21 @@
         }
       }
 
+      // DESENHA O FEIXE LASER DO CANHÃO ATÉ O TOPO DA TELA
       function drawLaserBeam() {
         if (!beamActive || state !== "PLAYING") return;
-        const flicker = rand(0.88, 1.12);
+        const flicker = rand(0.9, 1.12);
         const outerW = currentBeamWidth * flicker;
-        const innerW = Math.max(3, outerW * 0.4);
+        const innerW = Math.max(4, outerW * 0.42);
         const bottomY = player.y - 26;
-        const topY = Math.max(0, bottomY - currentBeamLen);
+        const topY = 0;
 
         ctx.save();
-        ctx.globalAlpha = 0.32;
+        ctx.globalAlpha = 0.34;
         ctx.fillStyle = currentBeamColor;
-        ctx.fillRect(player.x - outerW * 0.75, topY, outerW * 1.5, bottomY - topY);
+        ctx.fillRect(player.x - outerW * 0.8, topY, outerW * 1.6, bottomY - topY);
 
-        ctx.globalAlpha = 0.85;
+        ctx.globalAlpha = 0.88;
         ctx.fillStyle = currentBeamColor;
         ctx.fillRect(player.x - outerW * 0.5, topY, outerW, bottomY - topY);
 
